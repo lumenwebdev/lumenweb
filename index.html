@@ -16,12 +16,15 @@
 :root{color-scheme:dark;--bg:#06171D;--sup:#0E2A33;--fio:#1D3E49;--apoio:#A9C0C8;--ciano:#3EE2FF}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:#fff;font:400 16px/1.5 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;position:relative;isolation:isolate;background:var(--bg);color:#fff;font:400 16px/1.5 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 main{max-width:480px;margin:auto;padding:max(28px,env(safe-area-inset-top)) 20px 36px}
 h1,h2,h3,p{margin:0}a{color:inherit;text-decoration:none}img{display:block}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 .ass{font-family:Assinatura,cursive;color:var(--ciano);font-size:1.6em;line-height:.8;padding-inline:.06em}
 
+.fundo{position:absolute;inset:0 0 auto;height:min(112svh,900px);z-index:-1;overflow:hidden;pointer-events:none}
+.fundo canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity 1.2s}.fundo canvas.on{opacity:1}
+.fundo::after{content:"";position:absolute;inset:0;background:linear-gradient(#06171d00 45%,var(--bg)),radial-gradient(ellipse 330px 210px at 50% 270px,#06171dd9 35%,#06171d00)}
 .perfil{text-align:center}
 .foto{position:relative;width:136px;height:136px;margin:0 auto 20px;padding:7px}
 .foto img{width:100%;height:100%;border-radius:50%}
@@ -29,12 +32,12 @@ h1,h2,h3,p{margin:0}a{color:inherit;text-decoration:none}img{display:block}
 .foto circle{fill:none;stroke:var(--ciano);stroke-width:2;stroke-linecap:round;stroke-dasharray:100;animation:anel 1.3s cubic-bezier(.3,.7,.2,1) both}
 @keyframes anel{from{stroke-dashoffset:100}}
 h1{font-size:29px;font-weight:600;letter-spacing:-.035em;line-height:1.15}
-.papel{font-size:17px;color:var(--apoio);height:1.5em;margin-top:4px}
+.papel{font-size:17px;color:#D3E1E5;height:1.5em;margin-top:4px}
 .papel i{display:inline-block;width:2px;height:1em;background:var(--ciano);vertical-align:-.14em;margin-left:3px;animation:pisca 1s steps(2) infinite}
 @keyframes pisca{50%{opacity:0}}
 .bio{margin:14px auto 0;max-width:31ch;font-size:17px;text-wrap:balance}
 .redes{display:flex;justify-content:center;gap:10px;margin-top:18px}
-.redes a{display:flex;align-items:center;gap:9px;min-height:46px;padding:0 16px;border:1px solid var(--fio);border-radius:10px;font-size:15px;font-weight:500}
+.redes a{background:var(--bg);display:flex;align-items:center;gap:9px;min-height:46px;padding:0 16px;border:1px solid var(--fio);border-radius:10px;font-size:15px;font-weight:500}
 .redes svg{width:20px;height:20px}
 
 .links{display:grid;gap:16px;margin-top:30px}
@@ -85,6 +88,7 @@ footer img{height:28px;width:auto}footer span{margin-left:auto;color:var(--apoio
 @media(min-width:700px){main{padding-top:56px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
+<div class="fundo" aria-hidden="true"><canvas data-seda></canvas></div>
 <main>
 <header class="perfil">
   <div class="foto"><svg viewBox="0 0 136 136" aria-hidden="true"><circle cx="68" cy="68" r="66.5" pathLength="100"/></svg><img src="/bio/ana.webp" alt="Ana Duarte sorrindo, de óculos escuros" width="480" height="480" fetchpriority="high"></div>
@@ -132,4 +136,5 @@ if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
     if(ap&&n<=0){ap=false;i=(i+1)%f.length;w=250}else if(!ap&&n>=f[i].length){ap=true;w=2200}
     setTimeout(passo,w)};setTimeout(passo,2600);}
 </script>
+<script src="/bio/seda.js" defer></script>
 </body></html>
