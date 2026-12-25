@@ -4,7 +4,7 @@ import { defaultLocale, hasLocale } from "./app/[lang]/locales";
 
 // Standalone routes that live outside the /[lang] locale tree and must
 // never be redirected into it (campaign landing pages, etc).
-const STANDALONE_ROUTES = ["oferta"];
+const STANDALONE_ROUTES = ["oferta", "google"];
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
