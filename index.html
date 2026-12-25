@@ -81,7 +81,6 @@ h2{font-size:clamp(20px,6vw,23px);font-weight:600;letter-spacing:-.03em}
 
 footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--fio);display:flex;align-items:center;gap:10px;font-size:15px}
 footer img{height:28px;width:auto}footer span{margin-left:auto;color:var(--apoio)}
-#aviso{position:fixed;left:20px;right:20px;bottom:24px;max-width:440px;margin:auto;background:#fff;color:#06171D;padding:14px 18px;border-radius:12px;font-weight:500;text-align:center}
 @media(hover:hover){.card:hover{border-color:var(--ciano)}.card:hover .seta{transform:translate(2px,-2px)}.t a:hover,.redes a:hover{color:var(--ciano)}}
 @media(min-width:700px){main{padding-top:56px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -96,7 +95,7 @@ footer img{height:28px;width:auto}footer span{margin-left:auto;color:var(--apoio
 </header>
 
 <nav class="links" aria-label="Links">
-  <a class="card zap" data-link="whatsapp" href="#" target="_blank" rel="noopener">
+  <a class="card zap" data-link="whatsapp" href="https://wa.me/5531972120712?text=Oi%2C%20Ana%21%20Quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">
     <div class="capa conversa" aria-hidden="true"><div class="b e">Oi, Ana! Quero um site para o meu negócio.</div><div class="b d"><i></i><i></i><i></i></div></div>
     <div class="pe"><div><b>Falar comigo no WhatsApp</b><span>Me conta o que você precisa e eu te respondo por lá.</span></div><div class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div></div>
   </a>
@@ -104,7 +103,7 @@ footer img{height:28px;width:auto}footer span{margin-left:auto;color:var(--apoio
     <div class="capa telas" aria-hidden="true"><img src="/bio/impregraf.webp" alt="" width="640" height="400"><img src="/bio/leandro-gregorio.webp" alt="" width="640" height="400"><img src="/bio/petry.webp" alt="" width="640" height="400"></div>
     <div class="pe"><div><b>Site da Lumen Web</b><span>Conheça o estúdio e peça o seu orçamento.</span></div><div class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div></div>
   </a>
-  <a class="card" data-link="mentoria" href="#" target="_blank" rel="noopener">
+  <a class="card" data-link="mentoria" href="https://wa.me/5531972120712?text=Ol%C3%A1%2C%20vim%20do%20link%20e%20tenho%20interesse%20na%20Mentoria%21" target="_blank" rel="noopener">
     <div class="capa meta" aria-hidden="true"><svg viewBox="0 0 438 158" preserveAspectRatio="none" fill="none"><path d="M62 124C150 124 200 112 262 56" pathLength="100" stroke="#3EE2FF" stroke-width="3" stroke-linecap="round"/></svg><span class="z">0</span><span class="k">10K</span></div>
     <div class="pe"><div><b>Mentoria dos 0 aos 10K com Websites</b><span>Para quem quer viver de criar e vender sites.</span></div><div class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div></div>
   </a>
@@ -122,20 +121,9 @@ footer img{height:28px;width:auto}footer span{margin-left:auto;color:var(--apoio
 </section>
 <footer><img src="/bio/logo.webp" alt="" width="132" height="146">Lumen Web<span>2026</span></footer>
 </main>
-<div id="aviso" role="status" hidden></div>
 <script>
-// Troque aqui os links da página.
-const LINKS={
-  whatsapp:"", // só números, com 55 e DDD. Ex.: "5511999999999"
-  mentoria:""  // endereço completo da página da mentoria
-};
-const MSG="Oi, Ana! Quero um site para o meu negócio.";
 const d=document,q=s=>d.querySelector(s);
 d.documentElement.classList.add("js");
-const url={whatsapp:LINKS.whatsapp&&`https://wa.me/${LINKS.whatsapp}?text=${encodeURIComponent(MSG)}`,mentoria:LINKS.mentoria};
-for(const k in url){const a=q(`[data-link=${k}]`);
-  if(url[k])a.href=url[k];
-  else a.addEventListener("click",e=>{e.preventDefault();const v=q("#aviso");v.textContent="Falta colocar o link deste botão.";v.hidden=false;clearTimeout(v.t);v.t=setTimeout(()=>v.hidden=true,2500)});}
 const m=q(".meta");
 if("IntersectionObserver"in window)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){m.classList.add("on");o.disconnect()}},{threshold:.6}).observe(m);else m.classList.add("on");
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
