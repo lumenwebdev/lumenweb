@@ -22,9 +22,9 @@ h1,h2,h3,p{margin:0}a{color:inherit;text-decoration:none}img{display:block}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 .ass{font-family:Assinatura,cursive;color:var(--ciano);font-size:1.6em;line-height:.8;padding-inline:.06em}
 
-.fundo{position:absolute;inset:0 0 auto;height:min(112svh,900px);z-index:-1;overflow:hidden;pointer-events:none}
-.fundo canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity 1.2s}.fundo canvas.on{opacity:1}
-.fundo::after{content:"";position:absolute;inset:0;background:linear-gradient(#06171d00 45%,var(--bg)),radial-gradient(ellipse 330px 210px at 50% 270px,#06171dd9 35%,#06171d00)}
+.fundo{--luz:510px;--rx:105%;--texto:265px;position:absolute;inset:0 0 auto;height:min(118svh,940px);z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.fundo::before{content:"";position:absolute;inset:0;background:radial-gradient(var(--rx) 330px at 50% var(--luz),#3ee2ff73,#1b9fb84d 34%,#0f566638 62%,transparent)}
+.fundo canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:radial-gradient(250px 170px at 50% var(--texto),#0000001a 45%,#000);mask-image:radial-gradient(250px 170px at 50% var(--texto),#0000001a 45%,#000)}
 .perfil{text-align:center}
 .foto{position:relative;width:136px;height:136px;margin:0 auto 20px;padding:7px}
 .foto img{width:100%;height:100%;border-radius:50%}
@@ -85,10 +85,10 @@ h2{font-size:clamp(20px,6vw,23px);font-weight:600;letter-spacing:-.03em}
 footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--fio);display:flex;align-items:center;gap:10px;font-size:15px}
 footer img{height:28px;width:auto}footer span{margin-left:auto;color:var(--apoio)}
 @media(hover:hover){.card:hover{border-color:var(--ciano)}.card:hover .seta{transform:translate(2px,-2px)}.t a:hover,.redes a:hover{color:var(--ciano)}}
-@media(min-width:700px){main{padding-top:56px}}
+@media(min-width:700px){.fundo{--rx:820px;--texto:293px}main{padding-top:56px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<div class="fundo" aria-hidden="true"><canvas data-seda></canvas></div>
+<div class="fundo" aria-hidden="true"><canvas data-fundo></canvas></div>
 <main>
 <header class="perfil">
   <div class="foto"><svg viewBox="0 0 136 136" aria-hidden="true"><circle cx="68" cy="68" r="66.5" pathLength="100"/></svg><img src="/bio/ana.webp" alt="Ana Duarte sorrindo, de óculos escuros" width="480" height="480" fetchpriority="high"></div>
@@ -136,5 +136,5 @@ if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
     if(ap&&n<=0){ap=false;i=(i+1)%f.length;w=250}else if(!ap&&n>=f[i].length){ap=true;w=2200}
     setTimeout(passo,w)};setTimeout(passo,2600);}
 </script>
-<script src="/bio/seda.js" defer></script>
+<script src="/bio/fundo.js" defer></script>
 </body></html>
